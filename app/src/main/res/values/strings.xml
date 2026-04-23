@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FitLife</string>
+    <string name="edit_workout">Edit Workout</string>
+    <string name="image_selected">Image Selected</string>
+</resources>

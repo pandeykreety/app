@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--This is the Home Screen layout of the FitLife app.
+    After login, the user lands on this screen.
+    From here, the user can:
+    - View their workouts
+    - Create a new workout
+    - Open the checklist
+    - Logout from the app-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    tools:context=".HomeActivity">
+
+    <!--AppBarLayout is used to create the top app bar.
+        It holds the toolbar with app logo and logout button.-->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/primary"
+        app:elevation="0dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!--MaterialToolbar acts as the top bar of the app.
+            It shows the app icon on the left and logout button on the right.-->
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize">
+
+            <!--App logo displayed on the left side of the toolbar.
+                ShapeableImageView is used to make it circular.-->
+            <com.google.android.material.imageview.ShapeableImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="start"
+                android:src="@mipmap/ic_launcher"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.App.CircleImageView"
+                android:contentDescription="@string/app_name" />
+
+            <!--Logout button on the top right corner.
+                When clicked, the user will be logged out
+                and redirected to the main screen.-->
+            <Button
+                android:id="@+id/buttonLogout"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginEnd="16dp"
+                android:text="Logout"
+                android:textColor="@color/white" />
+
+        </com.google.android.material.appbar.MaterialToolbar>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!--This LinearLayout contains the main buttons of the Home screen.
+        Buttons are stacked vertically.
+        Gravity is center so everything stays nicely aligned.-->
+    <LinearLayout
+        android:id="@+id/buttonsContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/appBarLayout">
+
+        <!--Button to open "My Workouts" screen.
+            User can view, delete, or mark workouts as completed.-->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonMyWorkouts"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginBottom="16dp"
+            android:backgroundTint="@color/surface"
+            android:text="My Workouts"
+            android:textColor="@color/on_surface"
+            app:cornerRadius="16dp" />
+
+        <!--Button to open "Create Workout" screen.
+            User can add exercises, equipment, instructions, and image.-->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonCreateWorkout"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginBottom="16dp"
+            android:backgroundTint="@color/surface"
+            android:text="Create Workout"
+            android:textColor="@color/on_surface"
+            app:cornerRadius="16dp" />
+
+        <!--Button to open the Checklist screen.
+            User can mark exercises as completed
+            and send the checklist via SMS.-->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonChecklist"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:backgroundTint="@color/surface"
+            android:text="Checklist"
+            android:textColor="@color/on_surface"
+            app:cornerRadius="16dp" />
+
+    </LinearLayout>
+
+    <!--Welcome text shown above the buttons.
+        This gives a friendly greeting to the user
+        after successful login.-->
+    <TextView
+        android:id="@+id/textViewWelcome"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Welcome to FitLife"
+        android:textAppearance="?attr/textAppearanceHeadlineMedium"
+        android:textColor="@color/on_surface"
+        app:layout_constraintBottom_toTopOf="@+id/buttonsContainer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/appBarLayout" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- New App Palette -->
+    <color name="background">#0A1931</color> <!-- Deepest Blue -->
+    <color name="surface">#1A3D63</color> <!-- Dark Blue for surfaces/cards -->
+    <color name="primary">#4A7FA7</color> <!-- Medium Blue for primary actions -->
+    <color name="secondary">#B3CFE5</color> <!-- Light Blue for accents -->
+    <color name="on_surface">#F6FAFD</color> <!-- Almost white for text -->
+    <color name="on_surface_variant">#B3CFE5</color> <!-- Lighter blue for subtitles -->
+
+    <!-- Standard Colors -->
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+</resources>

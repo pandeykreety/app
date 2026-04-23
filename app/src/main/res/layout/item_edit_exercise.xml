@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--This layout is used to enter a single exercise name.
+    It is usually added dynamically when the user wants
+    to add multiple exercises for a workout.-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:layout_marginBottom="8dp">
+
+    <!--TextInputLayout provides a Material Design
+        outlined text field for entering exercise name.
+        It takes most of the horizontal space.-->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/textFieldExerciseName"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:hint="Exercise Name">
+
+        <!--This is the actual editable input field
+            where the user types the exercise name.-->
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/editTextExerciseName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/on_surface"/>
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!--Button to remove this exercise input field.
+        When clicked, this entire layout can be
+        removed from the parent container.-->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/buttonRemoveExercise"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:text="Remove"
+        android:textColor="@color/primary" />
+
+</LinearLayout>

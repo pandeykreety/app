@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    This layout file is used to display detailed information
+    about a workout. Since the content can be long, a ScrollView
+    is used so the user can scroll vertically.
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/surface"
+    android:padding="16dp">
+
+    <!--
+        ConstraintLayout is used inside ScrollView to
+        properly align all text views using constraints.
+    -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!--
+            Label for workout name section.
+            Acts as a heading to indicate what
+            information is shown below.
+        -->
+        <TextView
+            android:id="@+id/textViewWorkoutNameLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Workout Name"
+            android:textColor="@color/on_surface_variant"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!--
+            Displays the actual workout name.
+            The text is dynamic and will be set
+            programmatically from the activity.
+        -->
+        <TextView
+            android:id="@+id/textViewWorkoutName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:textColor="@color/on_surface"
+            android:textSize="16sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/textViewWorkoutNameLabel"
+            app:layout_constraintTop_toBottomOf="@+id/textViewWorkoutNameLabel"
+            tools:text="Full Body Strength" />
+
+        <!--
+            Label for exercises section.
+            Helps the user identify the list
+            of exercises included in the workout.
+        -->
+        <TextView
+            android:id="@+id/textViewExercisesLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Exercises"
+            android:textColor="@color/on_surface_variant"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="@+id/textViewWorkoutName"
+            app:layout_constraintTop_toBottomOf="@+id/textViewWorkoutName" />
+
+        <!--
+            Displays the list of exercises.
+            This data is usually generated from
+            the workout object.
+        -->
+        <TextView
+            android:id="@+id/textViewExercises"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:textColor="@color/on_surface"
+            android:textSize="16sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/textViewExercisesLabel"
+            app:layout_constraintTop_toBottomOf="@+id/textViewExercisesLabel"
+            tools:text="Squats, Push-ups, Lunges" />
+
+        <!--
+            Label for equipment section.
+            Indicates what equipment is needed
+            to perform the workout.
+        -->
+        <TextView
+            android:id="@+id/textViewEquipmentLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Equipment"
+            android:textColor="@color/on_surface_variant"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="@+id/textViewExercises"
+            app:layout_constraintTop_toBottomOf="@+id/textViewExercises" />
+
+        <!--
+            Displays the equipment required
+            for the selected workout.
+        -->
+        <TextView
+            android:id="@+id/textViewEquipment"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:textColor="@color/on_surface"
+            android:textSize="16sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/textViewEquipmentLabel"
+            app:layout_constraintTop_toBottomOf="@+id/textViewEquipmentLabel"
+            tools:text="Dumbbells, Mat" />
+
+        <!--
+            Label for instructions section.
+            Used to show how the workout
+            should be performed.
+        -->
+        <TextView
+            android:id="@+id/textViewInstructionsLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Instructions"
+            android:textColor="@color/on_surface_variant"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="@+id/textViewEquipment"
+            app:layout_constraintTop_toBottomOf="@+id/textViewEquipment" />
+
+        <!--
+            Displays detailed workout instructions.
+            This text can be long, which is why
+            the whole layout is wrapped in a ScrollView.
+        -->
+        <TextView
+            android:id="@+id/textViewInstructions"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:textColor="@color/on_surface"
+            android:textSize="16sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/textViewInstructionsLabel"
+            app:layout_constraintTop_toBottomOf="@+id/textViewInstructionsLabel"
+            tools:text="3 sets of 12 reps for each exercise." />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

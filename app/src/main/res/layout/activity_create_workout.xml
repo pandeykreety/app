@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--ScrollView is used so the entire screen can scroll
+    when content becomes too large for the screen.-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true">
+
+    <!--ConstraintLayout is the main container for the Create Workout screen.
+        All UI elements are placed inside this layout.-->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="16dp"
+        tools:context=".CreateWorkoutActivity">
+
+        <!--AppBarLayout contains the toolbar at the top of the screen.-->
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/appBarLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/primary"
+            app:elevation="0dp"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <!--MaterialToolbar acts as the top action bar.-->
+            <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize">
+
+                <!--App logo shown on the left side of the toolbar.-->
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_gravity="start"
+                    android:src="@mipmap/ic_launcher"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearance.App.CircleImageView"
+                    android:contentDescription="@string/app_name" />
+
+                <!--Logout button placed on the right side of the toolbar.-->
+                <Button
+                    android:id="@+id/buttonLogout"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:layout_marginEnd="16dp"
+                    android:text="Logout"
+                    android:textColor="@color/white" />
+
+            </com.google.android.material.appbar.MaterialToolbar>
+
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <!--Screen title indicating this page is for creating a workout.-->
+        <TextView
+            android:id="@+id/textViewScreenTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:text="Create Workout"
+            android:textAppearance="?attr/textAppearanceHeadlineMedium"
+            android:textColor="@color/on_surface"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/appBarLayout" />
+
+        <!--Input field for entering the workout name.-->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/textFieldWorkoutName"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="16dp"
+            android:hint="Workout Name"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/textViewScreenTitle">
+
+            <!--EditText where the user types the workout name.-->
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editTextWorkoutName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!--LinearLayout that will dynamically hold exercise input fields.-->
+        <LinearLayout
+            android:id="@+id/layoutExercises"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="@+id/textFieldWorkoutName"
+            app:layout_constraintStart_toStartOf="@+id/textFieldWorkoutName"
+            app:layout_constraintTop_toBottomOf="@+id/textFieldWorkoutName" />
+
+        <!--Button used to add a new exercise field.-->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonAddExercise"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="+ Add Exercise"
+            android:textColor="@color/primary"
+            app:layout_constraintStart_toStartOf="@+id/layoutExercises"
+            app:layout_constraintTop_toBottomOf="@+id/layoutExercises" />
+
+        <!--LinearLayout that will dynamically hold equipment input fields.-->
+        <LinearLayout
+            android:id="@+id/layoutEquipment"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="@+id/textFieldWorkoutName"
+            app:layout_constraintStart_toStartOf="@+id/textFieldWorkoutName"
+            app:layout_constraintTop_toBottomOf="@+id/buttonAddExercise" />
+
+        <!--Button used to add new equipment fields.-->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonAddEquipment"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="+ Add Equipment"
+            android:textColor="@color/primary"
+            app:layout_constraintStart_toStartOf="@+id/layoutEquipment"
+            app:layout_constraintTop_toBottomOf="@+id/layoutEquipment" />
+
+        <!--Input field for workout instructions.-->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/textFieldInstructions"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:hint="Instructions"
+            app:layout_constraintEnd_toEndOf="@+id/textFieldWorkoutName"
+            app:layout_constraintStart_toStartOf="@+id/textFieldWorkoutName"
+            app:layout_constraintTop_toBottomOf="@+id/buttonAddEquipment">
+
+            <!--EditText where the user types workout instructions.-->
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editTextInstructions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!--Button used to select or add an image for the workout.-->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonAddImage"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Add Image"
+            android:textColor="@color/on_surface_variant"
+            app:cornerRadius="16dp"
+            app:layout_constraintStart_toStartOf="@+id/textFieldInstructions"
+            app:layout_constraintTop_toBottomOf="@+id/textFieldInstructions" />
+
+        <!--Button used to save and create the workout.-->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonCreateWorkout"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp"
+            android:backgroundTint="@color/primary"
+            android:text="Add Workout"
+            android:textColor="@color/white"
+            app:cornerRadius="16dp"
+            app:layout_constraintEnd_toEndOf="@+id/textFieldInstructions"
+            app:layout_constraintStart_toStartOf="@+id/textFieldInstructions"
+            app:layout_constraintTop_toBottomOf="@+id/buttonAddImage" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
